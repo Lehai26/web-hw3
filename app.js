@@ -24,3 +24,49 @@ function search(list, keyword) {
     }
     return results;
  }
+
+ // renderCards : ... ⇒ ...
+ function renderCards(list) {
+    const board = document.querySelector(".board");
+    board.innerHTML = "";
+    for (const m of list) {
+        const card = document.createElement("article");
+        card.className = "card";
+        
+card.setAttribute("data-type", m.type);
+card.setAttribute("data-title", m.title);
+        if (m.rating >= 8) { card.classList.add("hot"); }
+if (!m.poster) {
+  card.classList.add("no-poster");
+}
+      
+let posterHtml;
+if (m.poster) {
+  posterHtml = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`;
+} else {
+  posterHtml = `<div class="poster-fallback">${m.title[0]}</div>`;
+}
+
+
+
+
+
+        card.innerHTML = `
+ ${posterHtml}
+${m.type === "boxoffice" ?  
+`<span class="rank">${m.rank}</span>` : "" }
+ <span class="badge">${m.rating}</span>
+ <div class="info">
+ <h3>${m.title}</h3>
+ <p class="year">${m.year}</p>
+ <button class="like" type="button">♥</button>
+ </div>`;
+        board.appendChild(card);
+    }
+    document.getElementById("count").textContent = list.length + "편";
+   
+
+     
+if (list.length === 0) { board.classList.add("is-empty"); } else 
+{ board.classList.remove("is-empty"); }
+}
