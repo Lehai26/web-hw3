@@ -1,6 +1,6 @@
 //app.js
 const posterUrl = (path, size) => "https://image.tmdb.org/t/p/" + size + path;
-console.log(posterUrl(movies[0].poster, "w342"));
+
 
 function sortBy(list, key, desc = false) {
     const sign = desc ? -1 : 1;
@@ -69,7 +69,7 @@ ${m.type === "boxoffice" ?
 
     if (list.length === 0) { board.classList.add("is-empty"); } else { board.classList.remove("is-empty"); }
 }
-renderCards(movies);
+
 
 function getView(){
  
@@ -90,6 +90,13 @@ return sortBy(result, key, key !== "title");
 
 }
 
+function refresh(){
+     renderCards(getView());
+}
+refresh();
+document.getElementById("q").addEventListener("input", refresh);
+document.getElementById("sort").addEventListener("change,", refresh);
+document.getElementById("typeFilter").addEventListener("change", refresh);
 
 
 
