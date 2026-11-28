@@ -31,6 +31,18 @@ function saveLiked() {
     localStorage.setItem("liked", JSON.stringify(liked));
 }
 
+
+
+
+
+
+function openDetail(title){
+const found = movies.find(x => m.title === title);
+if(!movies) return;
+}
+
+
+
 // renderCards : 입력 ⇒ 출력
 function renderCards(list) {
     const board = document.querySelector(".board");
