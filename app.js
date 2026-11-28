@@ -2,7 +2,7 @@
 const posterUrl = (path, size) => "https://image.tmdb.org/t/p/" + size + path;
 console.log(posterUrl(movies[0].poster, "w342"));
 
- function sortBy(list, key, desc = false) {
+function sortBy(list, key, desc = false) {
     const sign = desc ? -1 : 1;
 
     return [...list].sort((a, b) => {
@@ -14,38 +14,38 @@ console.log(posterUrl(movies[0].poster, "w342"));
     });
 }
 
-function search(list, keyword) { 
+function search(list, keyword) {
     const results = [];
     const w = keyword.trim().toLowerCase();
-    for(let i = 0;i<list.length;i++){
-        if(list[i].title.includes(w)){
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].title.includes(w)) {
             results.push(list[i]);
         }
     }
     return results;
- }
+}
 
- // renderCards : ... ⇒ ...
- function renderCards(list) {
+// renderCards : ... ⇒ ...
+function renderCards(list) {
     const board = document.querySelector(".board");
     board.innerHTML = "";
     for (const m of list) {
         const card = document.createElement("article");
         card.className = "card";
-        
-card.setAttribute("data-type", m.type);
-card.setAttribute("data-title", m.title);
+
+        card.setAttribute("data-type", m.type);
+        card.setAttribute("data-title", m.title);
         if (m.rating >= 8) { card.classList.add("hot"); }
-if (!m.poster) {
-  card.classList.add("no-poster");
-}
-      
-let posterHtml;
-if (m.poster) {
-  posterHtml = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`;
-} else {
-  posterHtml = `<div class="poster-fallback">${m.title[0]}</div>`;
-}
+        if (!m.poster) {
+            card.classList.add("no-poster");
+        }
+
+        let posterHtml;
+        if (m.poster) {
+            posterHtml = `<img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">`;
+        } else {
+            posterHtml = `<div class="poster-fallback">${m.title[0]}</div>`;
+        }
 
 
 
@@ -53,8 +53,8 @@ if (m.poster) {
 
         card.innerHTML = `
  ${posterHtml}
-${m.type === "boxoffice" ?  
-`<span class="rank">${m.rank}</span>` : "" }
+${m.type === "boxoffice" ?
+                `<span class="rank">${m.rank}</span>` : ""}
  <span class="badge">${m.rating}</span>
  <div class="info">
  <h3>${m.title}</h3>
@@ -64,9 +64,10 @@ ${m.type === "boxoffice" ?
         board.appendChild(card);
     }
     document.getElementById("count").textContent = list.length + "편";
-   
 
-     
-if (list.length === 0) { board.classList.add("is-empty"); } else 
-{ board.classList.remove("is-empty"); }
+
+
+    if (list.length === 0) { board.classList.add("is-empty"); } else { board.classList.remove("is-empty"); }
 }
+
+renderCards(movies);
