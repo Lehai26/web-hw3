@@ -69,5 +69,26 @@ ${m.type === "boxoffice" ?
 
     if (list.length === 0) { board.classList.add("is-empty"); } else { board.classList.remove("is-empty"); }
 }
-
 renderCards(movies);
+
+function getView(){
+ 
+const keyword = document.getElementById("q").value;
+let result = search(movies, keyword);
+
+
+document.querySelector('input[name="type"]:checked').value
+const typeValue = document.querySelector('input[name="type"]:checked').value;
+if (typeValue !== "all") {
+  result = result.filter(m => m.type === typeValue);
+  
+}
+return result;
+}
+
+
+
+
+
+
+
