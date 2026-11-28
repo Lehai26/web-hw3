@@ -83,7 +83,11 @@ if (typeValue !== "all") {
   result = result.filter(m => m.type === typeValue);
   
 }
-return result;
+
+const key = document.getElementById("sort").value;
+return sortBy(result, key, key !== "title");
+
+
 }
 
 
