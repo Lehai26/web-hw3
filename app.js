@@ -35,15 +35,24 @@ function saveLiked() {
 
 
 
+// openDetail :  영화 제목을 전달받아 해당 영화의 상세 정보를 모달 창에 표시한다.
+function openDetail(title) {
+    const found = movies.find(m => m.title === title);
+    if (!found) return;
+    const dialog = document.getElementById("detail");
+    document.getElementById("detailBody").innerHTML = `<img src="${posterUrl(found.poster, "w500")}" alt="${found.title} 포스터">
+<h2>${found.title}</h2>
+<p class = "date">${found.date}</p>
+<p class = "rating">${found.rating}</p>
+<p class = "overview">${found.overview}</p>
+`;
+    dialog.showModal();
 
-function openDetail(title){
-const found = movies.find(x => m.title === title);
-if(!movies) return;
 }
 
 
 
-// renderCards : 입력 ⇒ 출력
+// renderCards : 
 function renderCards(list) {
     const board = document.querySelector(".board");
     board.innerHTML = "";
@@ -72,12 +81,13 @@ function renderCards(list) {
         card.innerHTML = `
  ${posterHtml}
 ${m.type === "boxoffice" ?
-                `<span class="rank">${m.rank}</span>` : ""}
+ `<span class="rank">${m.rank}</span>` : ""}
  <span class="badge">${m.rating}</span>
  <div class="info">
  <h3>${m.title}</h3>
  <p class="year">${m.year}</p>
- <button class="${liked.includes(m.title) ? "like liked" : "like"}">♥</button>
+ <button class="${liked.includes(m.title) ? "like liked" : "like"}" type="button" >♥</button>
+ 
  </div>`;
         board.appendChild(card);
     }
@@ -100,7 +110,7 @@ function getView() {
     let result = search(movies, keyword);
 
 
-    document.querySelector('input[name="type"]:checked').value
+
     const typeValue = document.querySelector('input[name="type"]:checked').value;
     if (typeValue !== "all") {
         result = result.filter(m => m.type === typeValue);
@@ -118,29 +128,30 @@ function refresh() {
 }
 refresh();
 document.getElementById("q").addEventListener("input", refresh);
-document.getElementById("sort").addEventListener("change,", refresh);
+document.getElementById("sort").addEventListener("change", refresh);
 document.getElementById("typeFilter").addEventListener("change", refresh);
 
 document.getElementById("board").addEventListener("click", (e) => {
-  const card = e.target.closest(".card");
-if (!card) return;
-const title = card.getAttribute("data-title");
-if (e.target.closest(".like")) {
-  const i = liked.indexOf(title);
-  if(i===-1){
-    liked.push(title)
-  }else{
-    liked.splice(i, 1)
-  }
-  saveLiked();
-  refresh();
-  return;
-}
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const title = card.getAttribute("data-title");
+    if (e.target.closest(".like")) {
+        const i = liked.indexOf(title);
+        if (i === -1) {
+            liked.push(title)
+        } else {
+            liked.splice(i, 1)
+        }
+        saveLiked();
+        refresh();
+        return;
+    }
+    openDetail(title);
 
-  
+
 });
 
 
-
-
-
+document.getElementById("closeDetail").addEventListener("click", () => {
+    document.getElementById("detail").close();
+});
